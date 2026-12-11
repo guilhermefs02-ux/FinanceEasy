@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cliente.razao_social }} | Rennove NFS Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F7F7FA;
+            color: #292333;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .marca {
+            color: #223b56;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .navegacao {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: #223b56;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background: #17283d;
+        }
+
+        .botao-secundario {
+            background: white;
+            color: #223b56;
+            border: 1px solid #223b56;
+        }
+
+        .cabecalho {
+            background: linear-gradient(120deg, #223b56, #17283d);
+            color: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .cabecalho h1 {
+            margin: 0 0 12px;
+            font-size: 25px;
+        }
+
+        .cabecalho p {
+            margin: 7px 0;
+            opacity: .95;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .indicador {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+        }
+
+        .indicador span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .indicador strong {
+            color: #223b56;
+            font-size: 27px;
+        }
+
+        .secao-titulo {
+            margin: 30px 0 15px;
+            font-size: 19px;
+            color: #223b56;
+        }
+
+        .atalhos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .atalho {
+            display: block;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            color: #292333;
+            transition: .2s;
+        }
+
+        .atalho:hover {
+            border-color: #c39a45;
+            transform: translateY(-2px);
+        }
+
+        .atalho h3 {
+            margin: 0 0 10px;
+            color: #223b56;
+            font-size: 17px;
+        }
+
+        .atalho p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rodape {
+            margin-top: 35px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            .cabecalho {
+                padding: 22px;
+            }
+        }
+    </style>
+<style>
+/* Rennove UI refresh */
+:root{--rennove:#17283d;--rennove-dark:#223b56;--ink:#252536;--muted:#77788a;--line:#e2e6eb;--canvas:#f5f6fa}
+body{padding-left:248px!important;background:var(--canvas)!important;color:var(--ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.rennove-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);z-index:1000;padding:25px 17px;display:flex;flex-direction:column;box-shadow:5px 0 25px #20203408}
+.rennove-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 27px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.rennove-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#c39a45,#17283d);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.rennove-brand strong{display:block;color:#17283d;font-size:15px;letter-spacing:.2px}.rennove-brand small{color:#92909b;font-size:11px}
+.rennove-nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a09daa;padding:0 11px;margin:5px 0 9px}
+.rennove-nav{display:grid;gap:5px}.rennove-nav a{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:9px;color:#626171;text-decoration:none;font-size:13px;font-weight:650;transition:.15s}
+.rennove-nav a:hover{background:#f7f0e2;color:var(--rennove)}.rennove-nav a.active{background:#f7f0e2;color:var(--rennove);font-weight:800}
+.rennove-nav .nav-icon{width:22px;text-align:center;font-size:16px}.rennove-sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 2px;color:#9a98a3;font-size:11px;line-height:1.5}
+body>header{padding-left:34px!important;padding-right:34px!important}
+@media(max-width:850px){
+ body{padding-left:0!important;padding-top:76px!important}
+ .rennove-sidebar{inset:0 0 auto 0;width:100%;height:76px;padding:9px 13px;display:flex;flex-direction:row;align-items:center;gap:12px;overflow-x:auto}
+ .rennove-brand{padding:0 12px 0 2px;margin:0;border:0;flex:0 0 auto}.rennove-mark{width:35px;height:35px}
+ .rennove-brand strong{font-size:13px}.rennove-brand small,.rennove-nav-label,.rennove-sidebar-foot{display:none}
+ .rennove-nav{display:flex;gap:4px;flex:0 0 auto}.rennove-nav a{padding:10px 11px;white-space:nowrap;font-size:12px}.rennove-nav .nav-icon{display:none}
+}
+@media(max-width:600px){body>header{padding:18px!important}.rennove-sidebar{height:70px}body{padding-top:70px!important}}
+</style>
+<link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+
+<body>
+<aside class="rennove-sidebar" aria-label="Navegação principal">
+ <div class="rennove-brand"><div class="rennove-mark">R</div><div><strong>RENNOVE</strong><small>NFS Manager</small></div></div>
+ <div class="rennove-nav-label">MENU PRINCIPAL</div>
+ <nav class="rennove-nav">
+  <a href="{% url 'inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"><span class="nav-icon">⌂</span>Visão geral</a>
+  <a href="{% url 'lista_empresas' %}" class="{% if request.resolver_match.url_name == 'lista_empresas' or request.resolver_match.url_name == 'area_empresa' %}active{% endif %}"><span class="nav-icon">▦</span>Empresas</a>
+  <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">▤</span>Notas fiscais / ADN</a>
+  {% if request.user.is_staff %}<a href="{% url 'gestao:painel' %}"><span class="nav-icon">▣</span>Gestão do escritório</a>{% endif %}
+ </nav>
+ <div class="rennove-sidebar-foot">Rennove Contábil<br>Gestão fiscal simplificada</div>
+</aside>
+<div class="container">
+
+    <div class="topo">
+        <div class="marca">Rennove NFS Manager</div>
+
+        <div class="navegacao">
+            <a href="{% url 'inicio' %}" class="botao botao-secundario">
+                Início
+            </a>
+
+            <a href="{% url 'lista_empresas' %}" class="botao botao-secundario">
+                Empresas
+            </a>
+        </div>
+    </div>
+
+    <section class="cabecalho">
+        <h1>{{ cliente.razao_social }}</h1>
+
+        {% if cliente.nome_fantasia %}
+            <p>{{ cliente.nome_fantasia }}</p>
+        {% endif %}
+
+        <p>CNPJ: {{ cliente.cnpj }}</p>
+
+        <p>
+            Regime tributário:
+            {{ cliente.get_regime_tributario_display|default:"Não informado" }}
+        </p>
+
+        <p>
+            Procuração:
+            {{ cliente.get_status_procuracao_display|default:"Não informado" }}
+        </p>
+    </section>
+
+    <section class="indicadores">
+        <div class="indicador">
+            <span>Notas fiscais</span>
+            <strong>{{ total_notas }}</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Documentos ADN</span>
+            <strong>{{ total_documentos }}</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Eventos fiscais</span>
+            <strong>{{ total_eventos }}</strong>
+        </div>
+    </section>
+
+    <h2 class="secao-titulo">Operações da empresa</h2>
+
+    <section class="atalhos">
+
+        <a
+            href="{% url 'dashboard' %}?cliente={{ cliente.id }}"
+            class="atalho"
+        >
+            <h3>Notas e operações ADN</h3>
+            <p>
+                Consultar notas prestadas e tomadas, eventos fiscais,
+                competências e executar as operações de integração com o ADN.
+            </p>
+        </a>
+
+        <a
+            href="{% url 'importar_xml' %}?cliente={{ cliente.id }}"
+            class="atalho"
+        >
+            <h3>Importar XML</h3>
+            <p>
+                Importar arquivos XML de notas fiscais para esta empresa.
+            </p>
+        </a>
+
+        <a
+            href="{% url 'exportar_excel' %}?cliente={{ cliente.id }}"
+            class="atalho"
+        >
+            <h3>Relatório Excel</h3>
+            <p>
+                Acessar a exportação das informações fiscais da empresa.
+            </p>
+        </a>
+
+        <a
+            href="{% url 'exportar_pdf' %}?cliente={{ cliente.id }}"
+            class="atalho"
+        >
+            <h3>Relatório PDF</h3>
+            <p>
+                Acessar a geração de relatórios fiscais em PDF.
+            </p>
+        </a>
+
+    </section>
+
+    <div class="rodape">
+        Rennove Contábil & Assessoria Empresarial
+    </div>
+
+</div>
+</body>
+</html>

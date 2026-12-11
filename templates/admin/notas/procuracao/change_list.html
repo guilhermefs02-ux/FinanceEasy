@@ -1,0 +1,15 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools %}
+    <ul class="object-tools">
+        <li>
+            <form method="post" action="{% url 'admin:notas_procuracao_sincronizar_clientes_adn' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="button" style="background:#417690; color:white; padding:10px 14px; border:0; border-radius:4px; cursor:pointer;">
+                    Importar clientes com procuração validada no ADN
+                </button>
+            </form>
+        </li>
+        {{ block.super }}
+    </ul>
+{% endblock %}

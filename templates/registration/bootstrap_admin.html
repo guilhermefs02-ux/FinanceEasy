@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Configuração inicial - Rennove NFS Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #F7F7FA;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #223b56;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #17283d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #223b56;
+        }
+
+        .erro {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #a00000;
+            font-size: 14px;
+        }
+
+        .sucesso {
+            padding: 15px;
+            background: #eaf8ee;
+            color: #176b32;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .aviso {
+            color: #777;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+<link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>RENNOVE</h1>
+    <p class="subtitulo">Configuração inicial do NFS Manager</p>
+
+    {% if sucesso %}
+        <div class="sucesso">
+            <strong>Administrador criado com sucesso!</strong>
+            <p>Agora você pode acessar a administração do sistema.</p>
+            <a href="{% url 'login' %}">Ir para o login</a>
+        </div>
+
+    {% elif indisponivel %}
+        <div class="erro">
+            {{ mensagem }}
+        </div>
+
+    {% else %}
+
+        {% if erros %}
+            {% for erro in erros %}
+                <div class="erro">{{ erro }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="token">Chave de configuração</label>
+            <input
+                type="password"
+                name="token"
+                id="token"
+                autocomplete="off"
+                required
+            >
+
+            <label for="first_name">Nome</label>
+            <input
+                type="text"
+                name="first_name"
+                id="first_name"
+                required
+            >
+
+            <label for="last_name">Sobrenome</label>
+            <input
+                type="text"
+                name="last_name"
+                id="last_name"
+            >
+
+            <label for="username">Usuário</label>
+            <input
+                type="text"
+                name="username"
+                id="username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="email">E-mail</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Senha</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="password_confirm">Confirme a senha</label>
+            <input
+                type="password"
+                name="password_confirm"
+                id="password_confirm"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">Criar administrador</button>
+        </form>
+
+        <p class="aviso">
+            Esta página serve exclusivamente para a criação do primeiro administrador.
+        </p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

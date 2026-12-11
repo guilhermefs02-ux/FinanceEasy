@@ -1,0 +1,26 @@
+/* Identidade visual oficial Rennove Contábil */
+:root{--rennove-navy:#17283d;--rennove-navy-2:#223b56;--rennove-gold:#c39a45;--rennove-gold-light:#ead8ad;--rennove-bg:#f5f6f8;--rennove-surface:#fff;--rennove-text:#243244;--rennove-muted:#687587;--rennove-line:#e2e6eb;--rennove-shadow:0 8px 24px rgba(23,40,61,.08)}
+html{scroll-behavior:smooth}body{background:var(--rennove-bg)!important;color:var(--rennove-text)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;line-height:1.55}
+h1,h2,h3,h4,.page-title,.brand,.section-title{color:var(--rennove-navy)!important;letter-spacing:-.025em}h1{font-weight:800!important}h2,h3{font-weight:750!important}
+a{transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+button,.btn,input[type=submit],.button,.primary-button{transition:all .18s ease!important;border-radius:9px!important;font-weight:700!important}
+button,.btn.primary,input[type=submit],.button.primary,.primary-button{background:var(--rennove-navy)!important;border-color:var(--rennove-navy)!important;color:#fff!important;box-shadow:0 3px 8px rgba(23,40,61,.13)}
+button:hover,.btn.primary:hover,input[type=submit]:hover,.button.primary:hover,.primary-button:hover{background:var(--rennove-gold)!important;border-color:var(--rennove-gold)!important;color:var(--rennove-navy)!important;transform:translateY(-1px)}
+.btn,.button{border:1px solid var(--rennove-line)!important;background:#fff!important;color:var(--rennove-navy)!important}
+.btn:hover,.button:hover{border-color:var(--rennove-gold)!important;color:var(--rennove-navy)!important}
+input,select,textarea,.form-control{border:1px solid #d6dce4!important;border-radius:9px!important;background:#fff!important;color:var(--rennove-text)!important}input:focus,select:focus,textarea:focus,.form-control:focus{outline:3px solid rgba(195,154,69,.2)!important;border-color:var(--rennove-gold)!important}
+.card,.panel,.box,.stat-card,.container-card,.table-wrap,.content-card{border-color:var(--rennove-line)!important;border-radius:14px!important;box-shadow:var(--rennove-shadow)}
+th{background:#edf1f5!important;color:var(--rennove-navy)!important;font-weight:800!important;letter-spacing:.045em}td{border-color:var(--rennove-line)!important}tr:hover td{background:#fbf8f1!important}
+.badge,.status,.tag,.pill{border-radius:999px!important;font-weight:750!important}
+.rennove-sidebar,.sidebar,.side-nav{background:var(--rennove-navy)!important;border-color:#2d4056!important;color:#fff!important;box-shadow:5px 0 22px rgba(23,40,61,.12)}
+.rennove-sidebar a,.sidebar a,.side-nav a{color:#e9edf2!important;border-radius:8px!important}
+.rennove-sidebar a:hover,.sidebar a:hover,.side-nav a:hover,.rennove-sidebar a.active,.sidebar a.active,.side-nav a.active{background:rgba(195,154,69,.2)!important;color:#f0d69d!important}
+header,.top,.header,.page-header{border-bottom:1px solid var(--rennove-line)!important}
+.top{background:#fff!important;box-shadow:0 3px 14px rgba(23,40,61,.04)}
+header{background:#fff!important;color:var(--rennove-navy)!important}
+header a{color:var(--rennove-navy)!important}
+.nav a,.nav-link{border-radius:9px!important;font-weight:700!important}
+.nav a:hover,.nav-link:hover{background:#f7f0e2!important;border-color:var(--rennove-gold)!important;color:var(--rennove-navy)!important}
+.metric,.number,.stat-value{color:var(--rennove-navy)!important;font-weight:850!important}
+hr{border:0;border-top:1px solid var(--rennove-line)!important}
+@media(max-width:760px){.rennove-sidebar,.sidebar,.side-nav{z-index:1100}}

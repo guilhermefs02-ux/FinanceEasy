@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresas | Rennove NFS Manager</title>
+<style>
+*{box-sizing:border-box} :root{--rennove:#17283d;--line:#e2e6eb;--muted:#77788a;--canvas:#f5f6fa}
+body{margin:0;padding-left:248px;background:var(--canvas);color:#252536;font:14px Inter,"Segoe UI",Arial,sans-serif}
+.rennove-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);z-index:1000;padding:25px 17px;display:flex;flex-direction:column;box-shadow:5px 0 25px #20203408}
+.rennove-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 27px;border-bottom:1px solid var(--line);margin-bottom:24px}.rennove-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#c39a45,#17283d);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}.rennove-brand strong{display:block;color:#17283d;font-size:15px}.rennove-brand small{color:#92909b;font-size:11px}.rennove-nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a09daa;padding:0 11px;margin:5px 0 9px}.rennove-nav{display:grid;gap:5px}.rennove-nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#626171;text-decoration:none;font-size:13px;font-weight:650}.rennove-nav a:hover,.rennove-nav a.active{background:#f7f0e2;color:var(--rennove)}.rennove-nav .nav-icon{width:22px;text-align:center;font-size:16px}.rennove-sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 2px;color:#9a98a3;font-size:11px;line-height:1.5}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;padding:0 34px}.logout{color:var(--rennove);text-decoration:none;font-weight:700}
+main{max-width:1450px;margin:0 auto;padding:34px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px;flex-wrap:wrap}.eyebrow{color:#8b3a88;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.4px}.page-head h1{font-size:28px;margin:7px 0}.muted{color:var(--muted);margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:20px;box-shadow:0 4px 18px #25253608}
+.filters{display:grid;grid-template-columns:minmax(220px,2fr) minmax(160px,1fr) minmax(180px,1fr) auto;gap:13px;align-items:end}.field label{display:block;font-size:12px;font-weight:750;color:#555;margin:0 0 7px}.field input,.field select{width:100%;height:43px;padding:9px 12px;border:1px solid #dedee7;border-radius:8px;background:#fff;font:inherit;color:#333}.btn{height:43px;padding:0 19px;background:var(--rennove);color:#fff;border:0;border-radius:8px;font-weight:750;cursor:pointer}.summary{display:flex;gap:12px;margin-bottom:15px}.summary-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 18px;min-width:180px}.summary-card small{display:block;color:var(--muted)}.summary-card strong{display:block;font-size:24px;color:var(--rennove);margin-top:4px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #25253608}table{width:100%;border-collapse:collapse;min-width:850px}th{text-align:left;background:#edf1f5;color:#777184;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:14px 16px}td{padding:14px 16px;border-top:1px solid #e2e6eb;vertical-align:middle}tbody tr:hover{background:#fdfbfe}.company-name{font-weight:750;color:#302638}.sub{display:block;color:#898694;font-size:12px;margin-top:4px}.cnpj{font-variant-numeric:tabular-nums;white-space:nowrap}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:750;white-space:nowrap}.yes{background:#e8f6ed;color:#237443}.no{background:#fceeee;color:#a23b3b}.unknown{background:#f1eff5;color:#686273}.open{color:var(--rennove);text-decoration:none;font-weight:750;white-space:nowrap}.empty{padding:38px;text-align:center;color:var(--muted)}
+@media(max-width:850px){body{padding-left:0;padding-top:76px}.rennove-sidebar{inset:0 0 auto 0;width:100%;height:76px;padding:9px 13px;flex-direction:row;align-items:center;gap:12px;overflow-x:auto}.rennove-brand{padding:0 12px 0 2px;margin:0;border:0;flex:0 0 auto}.rennove-mark{width:35px;height:35px}.rennove-brand strong{font-size:13px}.rennove-brand small,.rennove-nav-label,.rennove-sidebar-foot{display:none}.rennove-nav{display:flex;gap:4px;flex:0 0 auto}.rennove-nav a{padding:10px 11px;white-space:nowrap;font-size:12px}.rennove-nav .nav-icon{display:none}header{height:55px}main{padding:24px 16px}.filters{grid-template-columns:1fr 1fr}.field.search-field{grid-column:1/-1}}
+@media(max-width:520px){.filters{grid-template-columns:1fr}.field.search-field{grid-column:auto}.filters .btn{width:100%}.page-head h1{font-size:24px}}
+</style><link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+<body>
+<aside class="rennove-sidebar" aria-label="Navegação principal">
+ <div class="rennove-brand"><div class="rennove-mark">R</div><div><strong>RENNOVE</strong><small>NFS Manager</small></div></div>
+ <div class="rennove-nav-label">MENU PRINCIPAL</div>
+ <nav class="rennove-nav">
+  <a href="{% url 'inicio' %}"><span class="nav-icon">⌂</span>Visão geral</a>
+  <a href="{% url 'lista_empresas' %}" class="active"><span class="nav-icon">▦</span>Empresas</a>
+  <a href="{% url 'dashboard' %}"><span class="nav-icon">▤</span>Notas fiscais / ADN</a>
+  {% if request.user.is_staff %}<a href="{% url 'gestao:painel' %}"><span class="nav-icon">▣</span>Gestão do escritório</a>{% endif %}
+ </nav>
+ <div class="rennove-sidebar-foot">Rennove Contábil<br>Gestão fiscal simplificada</div>
+</aside>
+<header><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" type="submit" style="background:none;border:0;cursor:pointer;font:inherit">Sair do sistema</button></form></header>
+<main>
+ <div class="page-head"><div><div class="eyebrow">Cadastros</div><h1>Empresas</h1><p class="muted">Consulte, filtre e acesse a área fiscal de cada cliente.</p></div></div>
+ <section class="panel"><form method="get" class="filters">
+  <div class="field search-field"><label for="q">Buscar empresa</label><input id="q" type="search" name="q" value="{{ pesquisa }}" placeholder="Razão social, nome fantasia ou CNPJ..."></div>
+  <div class="field"><label for="cliente">Situação do cliente</label><select id="cliente" name="cliente"><option value="todos" {% if status_cliente == 'todos' %}selected{% endif %}>Todos os clientes</option><option value="ativo" {% if status_cliente == 'ativo' %}selected{% endif %}>Ativos</option><option value="inativo" {% if status_cliente == 'inativo' %}selected{% endif %}>Inativos</option></select></div>
+  <div class="field"><label for="procuracao">Situação da procuração</label><select id="procuracao" name="procuracao"><option value="todas" {% if status_procuracao == 'todas' %}selected{% endif %}>Todas</option><option value="ativa" {% if status_procuracao == 'ativa' %}selected{% endif %}>Procuração ativa</option><option value="nao_ativa" {% if status_procuracao == 'nao_ativa' %}selected{% endif %}>Sem procuração ativa</option></select></div>
+  <button class="btn" type="submit">Filtrar</button>
+ </form></section>
+ <div class="summary"><div class="summary-card"><small>Empresas encontradas</small><strong>{{ total_empresas }}</strong></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Empresa</th><th>CNPJ</th><th>Cliente</th><th>Procuração</th><th>Acesso</th></tr></thead><tbody>
+ {% for empresa in empresas %}<tr>
+  <td><span class="company-name">{{ empresa.razao_social }}</span>{% if empresa.nome_fantasia %}<span class="sub">{{ empresa.nome_fantasia }}</span>{% endif %}</td>
+  <td class="cnpj">{{ empresa.cnpj }}</td>
+  <td>{% if empresa.ativo %}<span class="pill yes">Ativo</span>{% else %}<span class="pill no">Inativo</span>{% endif %}</td>
+  <td>{% if empresa.status_procuracao == 'ATIVA' %}<span class="pill yes">Ativa confirmada</span>{% elif empresa.status_procuracao == 'SEM_ATIVA' %}<span class="pill no">Sem procuração ativa</span>{% elif empresa.status_procuracao == 'ERRO' %}<span class="pill unknown">Consulta com erro</span>{% else %}<span class="pill unknown">Ainda não consultada</span>{% endif %}</td>
+  <td><a class="open" href="{% url 'area_empresa' empresa.id %}">Abrir empresa →</a></td>
+ </tr>{% empty %}<tr><td colspan="5" class="empty">Nenhuma empresa encontrada com os filtros selecionados.</td></tr>{% endfor %}
+ </tbody></table></div>
+</main></body></html>

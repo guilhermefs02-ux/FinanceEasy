@@ -1,0 +1,1165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rennove NFS Manager</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7fa;
+            color: #333;
+        }
+
+        header {
+            background: #223b56;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        header h1 { margin: 0; font-size: 25px; }
+        header p { margin: 7px 0 0; opacity: .85; font-size: 14px; }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .usuario span { font-size: 14px; }
+
+        .sair {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .sair:hover { background: white; color: #223b56; }
+
+        main {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 0 22px;
+        }
+
+        .messages { margin-bottom: 20px; }
+
+        .message {
+            background: #f7f0e2;
+            color: #223b56;
+            padding: 14px;
+            margin-bottom: 9px;
+            border-radius: 8px;
+        }
+
+        .painel-filtro,
+        .painel-acoes,
+        .painel-notas {
+            background: white;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, .045);
+        }
+
+        .titulo-secao {
+            color: #223b56;
+            font-size: 19px;
+            margin: 0 0 18px;
+        }
+
+        .filtros {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(150px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filtros .campo-empresa { grid-column: span 2; }
+        .filtros-acoes { display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+        .filtros-ajuda { color:#777; font-size:12px; margin:12px 0 0; }
+
+        .campo label {
+            display: block;
+            color: #555;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .campo select,
+        .campo input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .campo select:focus,
+        .campo input:focus {
+            outline: none;
+            border-color: #17283d;
+            box-shadow: 0 0 0 3px rgba(195, 154, 69, .18);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            background: #17283d;
+            color: white;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .button:hover { background: #223b56; }
+
+        .button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .button-secundario { background: #223b56; }
+        .button-secundario:hover { background: #c39a45; }
+
+        .button-escuro { background: #444; }
+        .button-escuro:hover { background: #222; }
+
+        .button-excel { background: #24733a; }
+        .button-excel:hover { background: #19552a; }
+
+        .button-pdf { background: #a00000; }
+        .button-pdf:hover { background: #790000; }
+
+        .button-xml { background: #444; }
+        .button-xml:hover { background: #222; }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .acoes form { margin: 0; }
+
+        .texto-apoio {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: -7px 0 17px;
+        }
+
+        .painel-progresso {
+            display: none;
+            margin-top: 20px;
+            padding: 17px;
+            border: 1px solid #e2e6eb;
+            border-radius: 10px;
+            background: #f5f6f8;
+        }
+
+        .painel-progresso.visivel {
+            display: block;
+        }
+
+        .progresso-titulo {
+            color: #223b56;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .progresso-mensagem {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .progresso-dados {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .progresso-dados strong {
+            color: #223b56;
+        }
+
+        .progresso-erro { color: #a00000; }
+        .progresso-sucesso { color: #24733a; }
+
+        .resumo {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .resumo-card {
+            background: #f5f6f8;
+            border: 1px solid #e2e6eb;
+            border-radius: 10px;
+            padding: 15px 17px;
+        }
+
+        .resumo-card span {
+            display: block;
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .resumo-card strong {
+            display: block;
+            color: #17283d;
+            font-size: 23px;
+        }
+
+        .painel-notas { margin-bottom: 25px; }
+
+        .cabecalho-notas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .cabecalho-notas h2 {
+            margin: 0;
+            color: #223b56;
+            font-size: 20px;
+        }
+
+        .competencia-tag {
+            background: #f7f0e2;
+            color: #223b56;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .acoes-relatorio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 0 0 20px;
+        }
+
+        .tabela-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        th {
+            color: #223b56;
+            font-size: 12px;
+            background: #f5f6f8;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover { background: #f5f6f8; }
+
+        .valor {
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-cancelada { color: #a00000; background: #fbeaea; }
+        .status-ativa { color: #24733a; background: #e9f5ec; }
+        .status-pendente { color: #805900; background: #fff5d9; }
+        .status-outro { color: #555; background: #eee; }
+
+        .empty {
+            color: #777;
+            padding: 28px 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .paginacao {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .paginacao a,
+        .paginacao span {
+            padding: 8px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            color: #223b56;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .paginacao a:hover,
+        .paginacao .atual {
+            background: #223b56;
+            color: white;
+            border-color: #223b56;
+        }
+
+        .sem-empresa {
+            background: white;
+            border-radius: 13px;
+            padding: 45px 20px;
+            text-align: center;
+            color: #777;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, .045);
+        }
+
+        .sem-empresa h2 {
+            color: #223b56;
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        @media (max-width: 850px) {
+            .filtros { grid-template-columns: 1fr 1fr; }
+            .filtros .campo-empresa { grid-column: span 2; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 20px; }
+
+            main {
+                margin-top: 20px;
+                padding: 0 13px;
+            }
+
+            .painel-filtro,
+            .painel-acoes,
+            .painel-notas {
+                padding: 17px;
+            }
+
+            .filtros { grid-template-columns: 1fr; }
+            .filtros .campo-empresa { grid-column: span 1; }
+            .filtros-acoes { display:grid; grid-template-columns:1fr; }
+            .filtros-acoes .button { width: 100%; }
+
+            .resumo {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .resumo-card { padding: 12px; }
+            .resumo-card strong { font-size: 19px; }
+
+            .acoes {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .acoes form,
+            .acoes button { width: 100%; }
+
+            .acoes-relatorio {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .acoes-relatorio .button { width: 100%; }
+
+            .usuario {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+<style>
+/* Rennove UI refresh */
+:root{--rennove:#17283d;--rennove-dark:#223b56;--ink:#252536;--muted:#77788a;--line:#e2e6eb;--canvas:#f5f6fa}
+body{padding-left:248px!important;background:var(--canvas)!important;color:var(--ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.rennove-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);z-index:1000;padding:25px 17px;display:flex;flex-direction:column;box-shadow:5px 0 25px #20203408}
+.rennove-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 27px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.rennove-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#c39a45,#17283d);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.rennove-brand strong{display:block;color:#17283d;font-size:15px;letter-spacing:.2px}.rennove-brand small{color:#92909b;font-size:11px}
+.rennove-nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a09daa;padding:0 11px;margin:5px 0 9px}
+.rennove-nav{display:grid;gap:5px}.rennove-nav a{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:9px;color:#626171;text-decoration:none;font-size:13px;font-weight:650;transition:.15s}
+.rennove-nav a:hover{background:#f7f0e2;color:var(--rennove)}.rennove-nav a.active{background:#f7f0e2;color:var(--rennove);font-weight:800}
+.rennove-nav .nav-icon{width:22px;text-align:center;font-size:16px}.rennove-sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 2px;color:#9a98a3;font-size:11px;line-height:1.5}
+body>header{padding-left:34px!important;padding-right:34px!important}
+@media(max-width:850px){
+ body{padding-left:0!important;padding-top:76px!important}
+ .rennove-sidebar{inset:0 0 auto 0;width:100%;height:76px;padding:9px 13px;display:flex;flex-direction:row;align-items:center;gap:12px;overflow-x:auto}
+ .rennove-brand{padding:0 12px 0 2px;margin:0;border:0;flex:0 0 auto}.rennove-mark{width:35px;height:35px}
+ .rennove-brand strong{font-size:13px}.rennove-brand small,.rennove-nav-label,.rennove-sidebar-foot{display:none}
+ .rennove-nav{display:flex;gap:4px;flex:0 0 auto}.rennove-nav a{padding:10px 11px;white-space:nowrap;font-size:12px}.rennove-nav .nav-icon{display:none}
+}
+@media(max-width:600px){body>header{padding:18px!important}.rennove-sidebar{height:70px}body{padding-top:70px!important}}
+</style>
+<link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+
+<body>
+<aside class="rennove-sidebar" aria-label="Navegação principal">
+ <div class="rennove-brand"><div class="rennove-mark">R</div><div><strong>RENNOVE</strong><small>NFS Manager</small></div></div>
+ <div class="rennove-nav-label">MENU PRINCIPAL</div>
+ <nav class="rennove-nav">
+  <a href="{% url 'inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"><span class="nav-icon">⌂</span>Visão geral</a>
+  <a href="{% url 'lista_empresas' %}" class="{% if request.resolver_match.url_name == 'lista_empresas' or request.resolver_match.url_name == 'area_empresa' %}active{% endif %}"><span class="nav-icon">▦</span>Empresas</a>
+  <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">▤</span>Notas fiscais / ADN</a>
+  {% if request.user.is_staff %}<a href="{% url 'gestao:painel' %}"><span class="nav-icon">▣</span>Gestão do escritório</a>{% endif %}
+ </nav>
+ <div class="rennove-sidebar-foot">Rennove Contábil<br>Gestão fiscal simplificada</div>
+</aside>
+
+<header>
+    <div class="header-content">
+        <div>
+            <h1>Rennove NFS Manager</h1>
+            <p>Gerenciamento e extração de notas fiscais de serviço eletrônicas</p>
+        </div>
+
+        <div class="usuario">
+            <span>
+                Olá, {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="sair">Sair</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    {% if messages %}
+        <section class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    <section class="painel-filtro">
+        <h2 class="titulo-secao">Consulta de notas fiscais</h2>
+
+        <form method="get">
+            <div class="filtros">
+
+                <div class="campo campo-empresa">
+                    <label for="cliente">Empresa</label>
+
+                    <select name="cliente" id="cliente" required>
+                        <option value="">Selecione uma empresa</option>
+
+                        {% for cliente in clientes %}
+                            <option
+                                value="{{ cliente.id }}"
+                                {% if cliente_selecionado and cliente_selecionado.id == cliente.id %}selected{% endif %}
+                            >
+                                {{ cliente.razao_social }} - {{ cliente.cnpj }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="mes">Competência - mês</label>
+
+                    <select name="mes" id="mes" required>
+                        <option value="1" {% if mes == 1 %}selected{% endif %}>Janeiro</option>
+                        <option value="2" {% if mes == 2 %}selected{% endif %}>Fevereiro</option>
+                        <option value="3" {% if mes == 3 %}selected{% endif %}>Março</option>
+                        <option value="4" {% if mes == 4 %}selected{% endif %}>Abril</option>
+                        <option value="5" {% if mes == 5 %}selected{% endif %}>Maio</option>
+                        <option value="6" {% if mes == 6 %}selected{% endif %}>Junho</option>
+                        <option value="7" {% if mes == 7 %}selected{% endif %}>Julho</option>
+                        <option value="8" {% if mes == 8 %}selected{% endif %}>Agosto</option>
+                        <option value="9" {% if mes == 9 %}selected{% endif %}>Setembro</option>
+                        <option value="10" {% if mes == 10 %}selected{% endif %}>Outubro</option>
+                        <option value="11" {% if mes == 11 %}selected{% endif %}>Novembro</option>
+                        <option value="12" {% if mes == 12 %}selected{% endif %}>Dezembro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="ano">Ano</label>
+                    <input
+                        type="number"
+                        name="ano"
+                        id="ano"
+                        min="2000"
+                        max="2100"
+                        value="{{ ano }}"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="data_inicio">Emissão a partir de</label>
+                    <input type="date" name="data_inicio" id="data_inicio" value="{{ filtros.data_inicio }}">
+                </div>
+
+                <div class="campo">
+                    <label for="data_fim">Emissão até</label>
+                    <input type="date" name="data_fim" id="data_fim" value="{{ filtros.data_fim }}">
+                </div>
+
+                <div class="campo">
+                    <label for="tomador">Nome do tomador</label>
+                    <input type="search" name="tomador" id="tomador" value="{{ filtros.tomador }}" placeholder="Parte do nome">
+                </div>
+
+                <div class="campo">
+                    <label for="prestador">Nome do prestador</label>
+                    <input type="search" name="prestador" id="prestador" value="{{ filtros.prestador }}" placeholder="Parte do nome">
+                </div>
+
+                <div class="campo">
+                    <label for="documento">CNPJ/CPF</label>
+                    <input type="search" name="documento" id="documento" value="{{ filtros.documento }}" placeholder="Somente números">
+                </div>
+
+                <div class="campo">
+                    <label for="numero">Número da nota</label>
+                    <input type="search" name="numero" id="numero" value="{{ filtros.numero }}" placeholder="Número ou trecho">
+                </div>
+
+                <div class="campo">
+                    <label for="status">Situação</label>
+                    <select name="status" id="status">
+                        <option value="">Todas as situações</option>
+                        <option value="ATIVA" {% if filtros.status == "ATIVA" %}selected{% endif %}>Ativa</option>
+                        <option value="CANCELADA" {% if filtros.status == "CANCELADA" %}selected{% endif %}>Cancelada</option>
+                        <option value="PENDENTE" {% if filtros.status == "PENDENTE" %}selected{% endif %}>Pendente de verificação</option>
+                    </select>
+                </div>
+
+                <div class="filtros-acoes">
+                    <button type="submit" class="button">Pesquisar notas</button>
+                    <a class="button button-escuro" href="{% url 'dashboard' %}{% if cliente_selecionado %}?cliente={{ cliente_selecionado.id }}{% endif %}">Limpar filtros</a>
+                </div>
+
+            </div>
+            <p class="filtros-ajuda">Se informar uma data inicial ou final, a pesquisa considera o período de emissão e substitui a competência. Sem datas, a consulta usa o mês e ano selecionados.</p>
+        </form>
+
+        {% if cliente_selecionado %}
+            <p class="texto-apoio" style="margin: 15px 0 0;">
+                Empresa selecionada:
+                <strong>{{ cliente_selecionado.razao_social }}</strong>
+                — CNPJ {{ cliente_selecionado.cnpj }}
+            </p>
+        {% else %}
+            <p class="texto-apoio" style="margin: 15px 0 0;">
+                Selecione uma empresa e uma competência para visualizar as notas.
+            </p>
+        {% endif %}
+    </section>
+
+    {% if cliente_selecionado %}
+
+        <section class="painel-acoes">
+            <h2 class="titulo-secao">Operações com o ADN</h2>
+
+            <p class="texto-apoio">
+                Clique em Trazer arquivos para recuperar o histórico fiscal,
+                buscar novos documentos e conferir automaticamente os eventos
+                relacionados às notas. O processamento será realizado em etapas,
+                com salvamento do progresso para permitir a retomada.
+            </p>
+
+            <div class="acoes">
+
+                <form
+                    id="form-trazer-arquivos"
+                    method="post"
+                    action="{% url 'trazer_arquivos' %}"
+                >
+                    {% csrf_token %}
+                    <input
+                        type="hidden"
+                        name="cliente_id"
+                        value="{{ cliente_selecionado.id }}"
+                    >
+                    <input
+                        type="hidden"
+                        name="iniciar_novo_ciclo"
+                        value="1"
+                    >
+
+                    <button
+                        id="botao-trazer-arquivos"
+                        type="submit"
+                        class="button"
+                    >
+                        Trazer arquivos
+                    </button>
+                </form>
+
+                <form method="post" action="{% url 'reprocessar_xmls' %}">
+                    {% csrf_token %}
+                    <input
+                        type="hidden"
+                        name="cliente"
+                        value="{{ cliente_selecionado.id }}"
+                    >
+                    <button type="submit" class="button button-escuro">
+                        Reprocessar XMLs
+                    </button>
+                </form>
+
+            </div>
+
+            <div
+                id="painel-progresso-adn"
+                class="painel-progresso"
+                role="status"
+                aria-live="polite"
+            >
+                <div id="progresso-titulo" class="progresso-titulo">
+                    Importação automática
+                </div>
+
+                <div id="progresso-mensagem" class="progresso-mensagem">
+                    Aguardando início da operação.
+                </div>
+
+                <div class="progresso-dados">
+                    <span>
+                        Documentos:
+                        <strong id="progresso-documentos">0</strong>
+                    </span>
+
+                    <span>
+                        Notas:
+                        <strong id="progresso-notas">0</strong>
+                    </span>
+
+                    <span>
+                        Eventos:
+                        <strong id="progresso-eventos">0</strong>
+                    </span>
+
+                    <span>
+                        NSU:
+                        <strong id="progresso-nsu">-</strong>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="painel-notas">
+            <div class="cabecalho-notas">
+                <h2>Notas prestadas</h2>
+                <span class="competencia-tag">{% if filtros.data_inicio or filtros.data_fim %}Período de emissão{% else %}{{ periodo_competencia }}{% endif %}</span>
+            </div>
+
+            <p class="texto-apoio">
+                Notas em que a empresa selecionada aparece como prestadora do serviço.
+            </p>
+
+            <div class="resumo">
+                <div class="resumo-card">
+                    <span>Quantidade de notas</span>
+                    <strong>{{ total_prestadas }}</strong>
+                </div>
+
+                <div class="resumo-card">
+                    <span>Valor dos serviços não cancelados</span>
+                    <strong>R$ {{ valor_total_prestadas|floatformat:2 }}</strong>
+                </div>
+            </div>
+
+            <div class="acoes-relatorio">
+                <a class="button button-excel"
+                   href="{% url 'exportar_excel' %}?{{ filtros_querystring }}&amp;tipo=prestadas">
+                    Excel
+                </a>
+
+                <a class="button button-pdf"
+                   href="{% url 'exportar_pdf' %}?{{ filtros_querystring }}&amp;tipo=prestadas">
+                    PDF
+                </a>
+
+                <a class="button button-xml"
+                   href="{% url 'baixar_xmls_zip' %}?{{ filtros_querystring }}&amp;tipo=prestadas">
+                    Baixar XMLs ZIP
+                </a>
+            </div>
+
+            <div class="tabela-container">
+                {% if prestadas %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Tomador</th>
+                                <th>CNPJ do tomador</th>
+                                <th>Emissão</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for nota in prestadas %}
+                                <tr>
+                                    <td>{{ nota.numero }}</td>
+                                    <td>{{ nota.tomador|default:"Não informado" }}</td>
+                                    <td>{{ nota.cnpj_tomador|default:"-" }}</td>
+                                    <td>{{ nota.data_emissao|date:"d/m/Y"|default:"-" }}</td>
+                                    <td class="valor">R$ {{ nota.valor_servicos|floatformat:2 }}</td>
+                                    <td>
+                                        {% if nota.status == "CANCELADA" %}
+                                            <span class="status status-cancelada">{{ nota.get_status_display }}</span>
+                                        {% elif nota.status == "ATIVA" %}
+                                            <span class="status status-ativa">{{ nota.get_status_display }}</span>
+                                        {% elif nota.status == "PENDENTE" %}
+                                            <span class="status status-pendente">{{ nota.get_status_display }}</span>
+                                        {% else %}
+                                            <span class="status status-outro">{{ nota.get_status_display }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    {% if pagina_prestadas.paginator.num_pages > 1 %}
+                        <div class="paginacao">
+                            {% if pagina_prestadas.has_previous %}
+                                <a href="?{{ filtros_querystring }}&amp;pagina_prestadas=1">Primeira</a>
+                                <a href="?{{ filtros_querystring }}&amp;pagina_prestadas={{ pagina_prestadas.previous_page_number }}">Anterior</a>
+                            {% endif %}
+
+                            <span class="atual">
+                                Página {{ pagina_prestadas.number }} de {{ pagina_prestadas.paginator.num_pages }}
+                            </span>
+
+                            {% if pagina_prestadas.has_next %}
+                                <a href="?{{ filtros_querystring }}&amp;pagina_prestadas={{ pagina_prestadas.next_page_number }}">Próxima</a>
+                                <a href="?{{ filtros_querystring }}&amp;pagina_prestadas={{ pagina_prestadas.paginator.num_pages }}">Última</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p class="empty">Nenhuma nota prestada encontrada com os filtros informados.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="painel-notas">
+            <div class="cabecalho-notas">
+                <h2>Notas tomadas</h2>
+                <span class="competencia-tag">{% if filtros.data_inicio or filtros.data_fim %}Período de emissão{% else %}{{ periodo_competencia }}{% endif %}</span>
+            </div>
+
+            <p class="texto-apoio">
+                Notas em que a empresa selecionada aparece como tomadora do serviço.
+            </p>
+
+            <div class="resumo">
+                <div class="resumo-card">
+                    <span>Quantidade de notas</span>
+                    <strong>{{ total_tomadas }}</strong>
+                </div>
+
+                <div class="resumo-card">
+                    <span>Valor dos serviços não cancelados</span>
+                    <strong>R$ {{ valor_total_tomadas|floatformat:2 }}</strong>
+                </div>
+            </div>
+
+            <div class="acoes-relatorio">
+                <a class="button button-excel"
+                   href="{% url 'exportar_excel' %}?{{ filtros_querystring }}&amp;tipo=tomadas">
+                    Excel
+                </a>
+
+                <a class="button button-pdf"
+                   href="{% url 'exportar_pdf' %}?{{ filtros_querystring }}&amp;tipo=tomadas">
+                    PDF
+                </a>
+
+                <a class="button button-xml"
+                   href="{% url 'baixar_xmls_zip' %}?{{ filtros_querystring }}&amp;tipo=tomadas">
+                    Baixar XMLs ZIP
+                </a>
+            </div>
+
+            <div class="tabela-container">
+                {% if tomadas %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Prestador</th>
+                                <th>CNPJ do prestador</th>
+                                <th>Emissão</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for nota in tomadas %}
+                                <tr>
+                                    <td>{{ nota.numero }}</td>
+                                    <td>{{ nota.prestador|default:"Não informado" }}</td>
+                                    <td>{{ nota.cnpj_prestador|default:"-" }}</td>
+                                    <td>{{ nota.data_emissao|date:"d/m/Y"|default:"-" }}</td>
+                                    <td class="valor">R$ {{ nota.valor_servicos|floatformat:2 }}</td>
+                                    <td>
+                                        {% if nota.status == "CANCELADA" %}
+                                            <span class="status status-cancelada">{{ nota.get_status_display }}</span>
+                                        {% elif nota.status == "ATIVA" %}
+                                            <span class="status status-ativa">{{ nota.get_status_display }}</span>
+                                        {% elif nota.status == "PENDENTE" %}
+                                            <span class="status status-pendente">{{ nota.get_status_display }}</span>
+                                        {% else %}
+                                            <span class="status status-outro">{{ nota.get_status_display }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    {% if pagina_tomadas.paginator.num_pages > 1 %}
+                        <div class="paginacao">
+                            {% if pagina_tomadas.has_previous %}
+                                <a href="?{{ filtros_querystring }}&amp;pagina_tomadas=1">Primeira</a>
+                                <a href="?{{ filtros_querystring }}&amp;pagina_tomadas={{ pagina_tomadas.previous_page_number }}">Anterior</a>
+                            {% endif %}
+
+                            <span class="atual">
+                                Página {{ pagina_tomadas.number }} de {{ pagina_tomadas.paginator.num_pages }}
+                            </span>
+
+                            {% if pagina_tomadas.has_next %}
+                                <a href="?{{ filtros_querystring }}&amp;pagina_tomadas={{ pagina_tomadas.next_page_number }}">Próxima</a>
+                                <a href="?{{ filtros_querystring }}&amp;pagina_tomadas={{ pagina_tomadas.paginator.num_pages }}">Última</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p class="empty">Nenhuma nota tomada encontrada com os filtros informados.</p>
+                {% endif %}
+            </div>
+        </section>
+
+    {% else %}
+
+        <section class="sem-empresa">
+            <h2>Bem-vindo ao Rennove NFS Manager</h2>
+            <p>Selecione uma empresa para consultar as notas prestadas e tomadas por competência.</p>
+        </section>
+
+    {% endif %}
+
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    const form = document.getElementById("form-trazer-arquivos");
+
+    if (!form) {
+        return;
+    }
+
+    const botao = document.getElementById("botao-trazer-arquivos");
+    const painel = document.getElementById("painel-progresso-adn");
+    const titulo = document.getElementById("progresso-titulo");
+    const mensagem = document.getElementById("progresso-mensagem");
+
+    const documentosElemento = document.getElementById("progresso-documentos");
+    const notasElemento = document.getElementById("progresso-notas");
+    const eventosElemento = document.getElementById("progresso-eventos");
+    const nsuElemento = document.getElementById("progresso-nsu");
+
+    let operacaoEmAndamento = false;
+
+    function atualizarStatus(tituloTexto, texto, tipo) {
+        titulo.textContent = tituloTexto;
+        mensagem.textContent = texto;
+
+        mensagem.classList.remove(
+            "progresso-erro",
+            "progresso-sucesso"
+        );
+
+        if (tipo === "erro") {
+            mensagem.classList.add("progresso-erro");
+        }
+
+        if (tipo === "sucesso") {
+            mensagem.classList.add("progresso-sucesso");
+        }
+    }
+
+    function atualizarContadores(totais) {
+        documentosElemento.textContent = totais.documentos;
+        notasElemento.textContent = totais.notas;
+        eventosElemento.textContent = totais.eventos;
+        nsuElemento.textContent = totais.nsu;
+    }
+
+    function aguardar(intervalo) {
+        return new Promise(function (resolve) {
+            setTimeout(resolve, intervalo);
+        });
+    }
+
+    function obterCookie(nome) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+
+            if (cookie.startsWith(nome + "=")) {
+                return decodeURIComponent(cookie.substring(nome.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    async function executarImportacao() {
+        if (operacaoEmAndamento) {
+            return;
+        }
+
+        operacaoEmAndamento = true;
+        botao.disabled = true;
+        botao.textContent = "Processando arquivos...";
+
+        painel.classList.add("visivel");
+
+        const totais = {
+            documentos: 0,
+            notas: 0,
+            eventos: 0,
+            nsu: "-"
+        };
+
+        atualizarContadores(totais);
+
+        atualizarStatus(
+            "Importação automática",
+            "Iniciando a recuperação e consulta dos documentos fiscais. Não feche esta página durante o processamento.",
+            "normal"
+        );
+
+        let concluida = false;
+        let etapasExecutadas = 0;
+
+        try {
+            let continuar = true;
+
+            while (continuar) {
+                const dadosFormulario = new FormData(form);
+
+                // Reinicia um ciclo concluído somente na primeira chamada.
+                // As chamadas seguintes apenas avançam para a próxima etapa.
+                dadosFormulario.set(
+                    "iniciar_novo_ciclo",
+                    etapasExecutadas === 0 ? "1" : "0"
+                );
+
+                const resposta = await fetch(form.action, {
+                    method: "POST",
+                    body: dadosFormulario,
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-CSRFToken": obterCookie("csrftoken")
+                    },
+                    credentials: "same-origin"
+                });
+
+                let dados;
+
+                try {
+                    dados = await resposta.json();
+                } catch (erroJson) {
+                    throw new Error(
+                        "O servidor retornou uma resposta inesperada."
+                    );
+                }
+
+                if (!resposta.ok || !dados.ok) {
+                    throw new Error(
+                        dados.mensagem ||
+                        "Não foi possível concluir esta etapa."
+                    );
+                }
+
+                etapasExecutadas += 1;
+
+                const resultado = dados.resultado || {};
+
+                totais.documentos += Number(
+                    resultado.quantidade_documentos ||
+                    resultado.documentos_processados ||
+                    0
+                );
+
+                totais.notas += Number(
+                    resultado.quantidade_notas ||
+                    resultado.notas_processadas ||
+                    0
+                );
+
+                totais.eventos += Number(
+                    resultado.quantidade_eventos ||
+                    resultado.eventos_processados ||
+                    0
+                );
+
+                if (resultado.nsu_final !== undefined && resultado.nsu_final !== null) {
+                    totais.nsu = resultado.nsu_final;
+                } else if (resultado.ultimo_nsu !== undefined && resultado.ultimo_nsu !== null) {
+                    totais.nsu = resultado.ultimo_nsu;
+                } else if (resultado.nsu !== undefined && resultado.nsu !== null) {
+                    totais.nsu = resultado.nsu;
+                }
+
+                atualizarContadores(totais);
+
+                const fase = dados.fase || "";
+                const faseConcluida = Boolean(dados.concluido);
+
+                atualizarStatus(
+                    "Importação automática",
+                    dados.mensagem || "Etapa processada.",
+                    "normal"
+                );
+
+                /*
+                 * Histórico, consulta e reconciliação podem terminar
+                 * individualmente. Ainda é necessário executar o
+                 * reprocessamento dos XMLs armazenados.
+                 * A operação completa só termina na fase "concluido".
+                 */
+                if (fase === "concluido") {
+                    continuar = false;
+                    concluida = true;
+                } else {
+                    continuar = Boolean(dados.continuar) || faseConcluida ||
+                        fase === "historico" ||
+                        fase === "consulta" ||
+                        fase === "reconciliacao";
+                }
+
+                if (continuar) {
+                    await aguardar(400);
+                }
+            }
+
+            if (concluida) {
+                atualizarStatus(
+                    "Importação concluída",
+                    "Todas as etapas foram concluídas. " +
+                    totais.documentos +
+                    " documento(s) processado(s), incluindo " +
+                    totais.notas +
+                    " NFS-e e " +
+                    totais.eventos +
+                    " evento(s). Atualizando o painel...",
+                    "sucesso"
+                );
+
+                botao.textContent = "Concluído";
+
+                await aguardar(1500);
+                window.location.reload();
+            }
+
+        } catch (erro) {
+            atualizarStatus(
+                "Importação interrompida",
+                (erro.message || "Ocorreu uma falha inesperada.") +
+                " O progresso salvo poderá ser retomado clicando novamente em Trazer arquivos.",
+                "erro"
+            );
+
+            botao.textContent = "Retomar importação";
+
+        } finally {
+            operacaoEmAndamento = false;
+
+            if (!concluida) {
+                botao.disabled = false;
+            }
+        }
+    }
+
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        executarImportacao();
+    });
+})();
+</script>
+
+</body>
+</html>

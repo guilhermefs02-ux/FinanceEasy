@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Rennove NFS Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F7F7FA;
+            color: #333;
+        }
+
+        header {
+            background: #223b56;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            border: 1px solid rgba(255,255,255,.45);
+            border-radius: 8px;
+            padding: 10px 15px;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .boas-vindas {
+            margin-bottom: 30px;
+        }
+
+        .boas-vindas h2 {
+            color: #223b56;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .boas-vindas p {
+            color: #777;
+            margin: 0;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .indicador {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            border-left: 4px solid #17283d;
+        }
+
+        .indicador span {
+            display: block;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .indicador strong {
+            font-size: 29px;
+            color: #223b56;
+        }
+
+        .secao {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+        }
+
+        .secao h3 {
+            color: #223b56;
+            margin-top: 0;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 8px;
+            background: #17283d;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .botao:hover {
+            background: #223b56;
+        }
+
+        .botao-secundario {
+            background: #f1e5f1;
+            color: #223b56;
+        }
+
+        .botao-secundario:hover {
+            background: #e5d1e5;
+        }
+
+        .empresa {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .empresa:last-child {
+            border-bottom: none;
+        }
+
+        .empresa strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .empresa small {
+            color: #777;
+        }
+
+        .vazio {
+            color: #777;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin-top: 25px;
+            }
+
+            .secao {
+                padding: 20px;
+            }
+        }
+    </style>
+<style>
+/* Rennove UI refresh */
+:root{--rennove:#17283d;--rennove-dark:#223b56;--ink:#252536;--muted:#77788a;--line:#e2e6eb;--canvas:#f5f6fa}
+body{padding-left:248px!important;background:var(--canvas)!important;color:var(--ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.rennove-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);z-index:1000;padding:25px 17px;display:flex;flex-direction:column;box-shadow:5px 0 25px #20203408}
+.rennove-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 27px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.rennove-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#c39a45,#17283d);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.rennove-brand strong{display:block;color:#17283d;font-size:15px;letter-spacing:.2px}.rennove-brand small{color:#92909b;font-size:11px}
+.rennove-nav-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#a09daa;padding:0 11px;margin:5px 0 9px}
+.rennove-nav{display:grid;gap:5px}.rennove-nav a{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:9px;color:#626171;text-decoration:none;font-size:13px;font-weight:650;transition:.15s}
+.rennove-nav a:hover{background:#f7f0e2;color:var(--rennove)}.rennove-nav a.active{background:#f7f0e2;color:var(--rennove);font-weight:800}
+.rennove-nav .nav-icon{width:22px;text-align:center;font-size:16px}.rennove-sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 2px;color:#9a98a3;font-size:11px;line-height:1.5}
+body>header{padding-left:34px!important;padding-right:34px!important}
+@media(max-width:850px){
+ body{padding-left:0!important;padding-top:76px!important}
+ .rennove-sidebar{inset:0 0 auto 0;width:100%;height:76px;padding:9px 13px;display:flex;flex-direction:row;align-items:center;gap:12px;overflow-x:auto}
+ .rennove-brand{padding:0 12px 0 2px;margin:0;border:0;flex:0 0 auto}.rennove-mark{width:35px;height:35px}
+ .rennove-brand strong{font-size:13px}.rennove-brand small,.rennove-nav-label,.rennove-sidebar-foot{display:none}
+ .rennove-nav{display:flex;gap:4px;flex:0 0 auto}.rennove-nav a{padding:10px 11px;white-space:nowrap;font-size:12px}.rennove-nav .nav-icon{display:none}
+}
+@media(max-width:600px){body>header{padding:18px!important}.rennove-sidebar{height:70px}body{padding-top:70px!important}}
+</style>
+<link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+
+<body>
+<aside class="rennove-sidebar" aria-label="Navegação principal">
+ <div class="rennove-brand"><div class="rennove-mark">R</div><div><strong>RENNOVE</strong><small>NFS Manager</small></div></div>
+ <div class="rennove-nav-label">MENU PRINCIPAL</div>
+ <nav class="rennove-nav">
+  <a href="{% url 'inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"><span class="nav-icon">⌂</span>Visão geral</a>
+  <a href="{% url 'lista_empresas' %}" class="{% if request.resolver_match.url_name == 'lista_empresas' or request.resolver_match.url_name == 'area_empresa' %}active{% endif %}"><span class="nav-icon">▦</span>Empresas</a>
+  <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">▤</span>Notas fiscais / ADN</a>
+  {% if request.user.is_staff %}<a href="{% url 'central_vencimentos_procuracoes' %}"><span class="nav-icon">◷</span>Avisos de vencimento</a><a href="{% url 'gestao:painel' %}"><span class="nav-icon">▣</span>Gestão do escritório</a>{% endif %}
+ </nav>
+ <div class="rennove-sidebar-foot">Rennove Contábil<br>Gestão fiscal simplificada</div>
+</aside>
+
+<header>
+    <h1>Rennove NFS Manager</h1>
+    <form class="logout-form" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="logout-button" type="submit">Sair do sistema</button>
+    </form>
+</header>
+
+<main>
+
+    <section class="boas-vindas">
+        <h2>Bem-vindo ao Rennove NFS Manager</h2>
+        <p>
+            Central de gerenciamento, importação e consulta de notas fiscais
+            de serviço das empresas atendidas pela Rennove.
+        </p>
+    </section>
+
+    <section class="indicadores">
+
+        <div class="indicador">
+            <span>Empresas ativas</span>
+            <strong>{{ total_empresas }}</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Notas fiscais cadastradas</span>
+            <strong>{{ total_notas }}</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Documentos recebidos do ADN</span>
+            <strong>{{ total_documentos }}</strong>
+        </div>
+
+        <div class="indicador">
+            <span>Eventos fiscais</span>
+            <strong>{{ total_eventos }}</strong>
+        </div>
+
+    </section>
+
+    <section class="secao">
+        <h3>Empresas</h3>
+
+        <p>
+            Acesse o cadastro e abra diretamente o ambiente individual
+            de cada empresa.
+        </p>
+
+        <div class="acoes">
+            <a href="{% url 'lista_empresas' %}" class="botao">
+                Consultar empresas
+            </a>
+        </div>
+    </section>
+
+    {% if request.user.is_staff %}
+    <section class="secao">
+        <h3>Central de avisos de vencimento</h3>
+        <p>Acompanhe as procurações do e-CAC cadastradas no Rennove e identifique vencimentos próximos ou datas ainda não informadas.</p>
+        <div class="acoes">
+            <a href="{% url 'central_vencimentos_procuracoes' %}" class="botao">Abrir central de vencimentos</a>
+            <a href="{% url 'admin:notas_procuracao_changelist' %}" class="botao botao-secundario">Gerenciar procurações</a>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="secao">
+        <h3>Empresas cadastradas recentemente</h3>
+
+        {% for empresa in empresas_recentes %}
+            <div class="empresa">
+                <div>
+                    <strong>{{ empresa.razao_social }}</strong>
+                    <small>CNPJ: {{ empresa.cnpj }}</small>
+                </div>
+
+                <a
+                    href="{% url 'area_empresa' empresa.id %}"
+                    class="botao botao-secundario"
+                >
+                    Abrir empresa
+                </a>
+            </div>
+        {% empty %}
+            <p class="vazio">
+                Nenhuma empresa ativa cadastrada.
+            </p>
+        {% endfor %}
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Rennove NFS Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg,#f5f6fa 0%,#f0e9f2 100%);
+            color: #333;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 410px;
+            padding: 40px 35px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 18px 55px rgba(50, 20, 55, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            margin: 0;
+            color: #223b56;
+            font-size: 27px;
+        }
+
+        .logo p {
+            margin-top: 9px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #17283d;
+            box-shadow: 0 0 0 2px rgba(195, 154, 69, 0.18);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #17283d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #223b56;
+        }
+
+        .erro {
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #a00000;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .rodape {
+            margin-top: 25px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+<link rel="stylesheet" href="{% static 'rennove-brand.css' %}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>RENNOVE</h1>
+        <p>NFS Manager</p>
+    </div>
+
+    {% if form.errors %}
+        <div class="erro">
+            Usuário ou senha inválidos. Verifique seus dados e tente novamente.
+        </div>
+    {% endif %}
+
+    {% if next and user.is_authenticated %}
+        <div class="erro">
+            Sua conta não possui autorização para acessar esta página.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <label for="id_username">Usuário</label>
+        <input
+            type="text"
+            name="username"
+            id="id_username"
+            autocomplete="username"
+            required
+            autofocus
+        >
+
+        <label for="id_password">Senha</label>
+        <input
+            type="password"
+            name="password"
+            id="id_password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">Entrar no sistema</button>
+    </form>
+
+    <div class="rodape">
+        Rennove Contábil & Assessoria Empresarial
+    </div>
+
+</div>
+
+</body>
+</html>

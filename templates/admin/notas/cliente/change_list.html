@@ -1,0 +1,10 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+    <li>
+        <a href="{% url 'admin:notas_cliente_verificar_procuracoes' %}" class="addlink">
+            Verificar procurações no ADN
+        </a>
+    </li>
+    {{ block.super }}
+{% endblock %}
