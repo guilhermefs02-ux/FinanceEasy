@@ -1,0 +1,35 @@
+from django.urls import path
+from . import views
+
+app_name = "gestao"
+urlpatterns = [
+    path("", views.painel, name="painel"),
+    path("importar-planilha/", views.importar_planilha_view, name="importar_planilha"),
+    path("contabilidade/", views.contabilidade_planilha, name="contabilidade"),
+    path("mei/", views.mei_planilha, name="mei"),
+    path("mei/novo-cliente/", views.criar_cliente_mei, name="mei_cliente_novo"),
+    path("mei/cliente/<int:pk>/editar/", views.editar_cliente_mei, name="mei_cliente_editar"),
+    path("mei/celula/", views.atualizar_mei_celula, name="mei_status"),
+    path("contabilidade/celula/", views.atualizar_contabilidade_celula, name="contabilidade_status"),
+    path("controles/", views.controles_mensais, name="controles"),
+    path("rotina/<slug:slug>/", views.rotina_mensal, name="rotina"),
+    path("controles/<int:pk>/status/", views.atualizar_status_rapido, name="controle_status_rapido"),
+    path("rotina/<slug:slug>/preparar/", views.preparar_competencia, name="rotina_preparar"),
+    path("controles/novo/", views.criar_controle, name="controle_novo"),
+    path("controles/gerar/", views.gerar_controles, name="controles_gerar"),
+    path("controles/<int:pk>/editar/", views.editar_controle, name="controle_editar"),
+    path("parcelamentos/", views.lista_parcelamentos, name="parcelamentos"),
+    path("parcelamentos/novo/", views.criar_parcelamento, name="parcelamento_novo"),
+    path("parcelamentos/<int:pk>/", views.detalhe_parcelamento, name="parcelamento_detalhe"),
+    path("declaracoes/", views.lista_declaracoes, name="declaracoes"),
+    path("declaracoes/nova/", views.criar_declaracao, name="declaracao_nova"),
+    path("tributacao/", views.lista_tributacao, name="tributacao"),
+    path("tributacao/novo/", views.criar_tributacao, name="tributacao_novo"),
+    path("grupos/", views.lista_grupos, name="grupos"),
+    path("grupos/novo/", views.criar_grupo, name="grupo_novo"),
+    path("grupos/<int:pk>/", views.detalhe_grupo, name="grupo_detalhe"),
+    path("credenciais/", views.lista_credenciais, name="credenciais"),
+    path("credenciais/nova/", views.criar_credencial, name="credencial_nova"),
+    path("credenciais/<int:pk>/revelar/", views.revelar_credencial, name="credencial_revelar"),
+    path("historico/", views.historico, name="historico"),
+]

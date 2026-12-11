@@ -1,0 +1,37 @@
+{% extends 'gestao/base.html' %}
+{% block title %}{{ titulo }} | Rennove{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+{% if slug == 'efd-reinf' %}<div class="actions"><a class="btn primary" href="{% url 'gestao:rotina' 'efd-reinf' %}?ano={{ ano }}&mes={{ mes }}">EFD-Reinf</a><a class="btn" href="{% url 'gestao:rotina' 'issqn' %}?ano={{ ano }}&mes={{ mes }}">ISSQN</a></div>{% endif %}
+<p class="muted">Cada etapa tem seu próprio status. Alterações nesta competência não apagam nem reiniciam os meses anteriores.</p>
+<form class="filters" method="get">
+  <div class="field"><label>Mês da competência</label><select name="mes">{% for numero,nome in meses %}<option value="{{ numero }}" {% if mes == numero %}selected{% endif %}>{{ numero|stringformat:'02d' }} — {{ nome|capfirst }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Ano</label><input name="ano" type="number" min="2000" max="2100" value="{{ ano }}"></div>
+  <div class="field"><label>Empresa / CNPJ</label><input name="q" value="{{ q }}" placeholder="Pesquisar empresa"></div>
+  <button class="btn primary">Abrir competência</button>
+</form>
+<div class="actions">
+  <span class="muted"><strong>{{ total }}</strong> registros nesta competência</span>
+  <form method="post" action="{% url 'gestao:rotina_preparar' slug %}" onsubmit="return confirm('Criar as etapas pendentes para esta competência? Os meses anteriores serão preservados.');">
+    {% csrf_token %}<input type="hidden" name="ano" value="{{ ano }}"><input type="hidden" name="mes" value="{{ mes }}">
+    <button class="btn primary">Preparar mês / iniciar etapas pendentes</button>
+  </form>
+  <a class="btn" href="{% url 'gestao:controle_novo' %}">+ Novo lançamento</a>
+</div>
+{% if linhas %}
+<div class="table-wrap"><table style="min-width:980px"><thead><tr><th>Empresa</th>{% for etapa in etapas %}<th>{{ etapa }}</th>{% endfor %}</tr></thead><tbody>
+{% for linha in linhas %}<tr><td><strong>{{ linha.cliente.razao_social }}</strong><br><span class="muted">{{ linha.cliente.cnpj }}</span></td>
+{% for etapa,item in linha.cells %}<td>{% if item %}
+<form method="post" action="{% url 'gestao:controle_status_rapido' item.pk %}" class="quick-status">{% csrf_token %}<input type="hidden" name="next" value="/gestao/rotina/{{ slug }}/?ano={{ ano }}&mes={{ mes }}{% if q %}&q={{ q|urlencode }}{% endif %}">
+<select name="status" aria-label="Status {{ etapa }}" onchange="this.form.submit()">
+{% for st in status_opcoes %}<option value="{{ st }}" {% if item.status|upper == st|upper %}selected{% endif %}>{{ st }}</option>{% endfor %}
+{% if item.status and item.status not in status_opcoes %}<option selected value="{{ item.status }}">{{ item.status }}</option>{% endif %}
+</select><noscript><button class="btn">Salvar</button></noscript></form>
+<a class="help" href="{% url 'gestao:controle_editar' item.pk %}">Editar detalhes</a>
+{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="card"><h2>Nenhum controle encontrado em {{ mes|stringformat:'02d' }}/{{ ano }}</h2><p class="muted">Se esta competência ainda não foi iniciada, clique em “Preparar mês”. O sistema criará as etapas pendentes para as empresas que já fazem parte desta rotina e manterá o histórico antigo.</p></div>
+{% endif %}
+<style>.quick-status{min-width:135px}.quick-status select{min-width:130px;padding:7px;font-size:13px}.quick-status select:focus{outline:2px solid #ead8ad}.quick-status select option{padding:5px}</style>
+{% endblock %}
